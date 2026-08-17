@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Currency Converter</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+	<div class="container">
+
+		<!-- HEADER -->
+		<header>
+			<div class="logo">
+				<div class="icon">$</div>
+
+				<h2>Currency Converter</h2>
+
+			</div>
+
+			<div class="status">
+			
+				<span class="live">
+					<span class="live-dot">●</span> Live rates </span>
+
+				<span id="lastUpdated">
+					Last updated: Loading...
+				</span>
+
+			</div>
+		</header>
+
+
+		<!-- MAIN CARD -->
+		<main class="card">
+		
+			<!-- CONVERTER -->
+			<div class="converter">
+			
+				<!-- FROM -->
+				<div class="input-box">
+
+					<label for="amount">
+						From
+					</label>
+
+					<div class="amount-row">
+
+						<input type="number" id="amount" value="100" min="0" step="any">
+
+						<div class="currency-selector">
+							<img id="fromFlag" src="" alt="From currency flag">
+
+							<select id="fromCurrency">
+								<option value="USD">USD</option>
+								<option value="EUR">EUR</option>
+								<option value="INR">INR</option>
+							</select>
+
+						</div>
+					</div>
+
+					<p class="balance" id="balance">
+						Balance: 100
+					</p>
+
+					<div class="quick-buttons">
+
+						<button type="button" data-add="100">
+							+100
+						</button>
+
+						<button type="button" data-add="500">
+							+500
+						</button>
+
+						<button type="button" data-add="1000" class="active">
+							+1,000
+						</button>
+
+						<button type="button" data-add="5000">
+							+5,000
+						</button>
+
+					</div>
+				</div>
+
+				<!-- SWAP -->
+				<button class="swap" id="swap" type="button" aria-label="Swap currencies" title="Swap currencies">
+					⇄
+				</button>
+
+				<!-- TO -->
+				<div class="input-box">
+
+					<label>
+						To
+					</label>
+
+					<div class="amount-row">
+						<h1 id="result" class="light">
+							0.00
+						</h1>
+
+						<div class="currency-selector">
+
+							<img id="toFlag" src="" alt="To currency flag">
+
+							<select id="toCurrency">
+								<option value="EUR">EUR</option>
+								<option value="USD">USD</option>
+								<option value="INR">INR</option>
+							</select>
+
+						</div>
+					</div>
+
+					<p class="currency-name" id="toCurrencyName">
+						Euro
+					</p>
+
+				</div>
+			</div>
+
+			<!-- EXCHANGE RATE -->
+			<div class="rate-row">
+
+				<p id="rateText">
+					Loading exchange rate...
+				</p>
+
+				<div class="growth" id="growth">
+					Live
+				</div>
+
+			</div>
+
+			<!-- CONVERT BUTTON -->
+			<button class="convert-btn" id="convertBtn" type="button" >
+				Convert
+			</button>
+
+			<!-- BOTTOM BUTTONS -->
+			<div class="bottom-buttons">
+
+				<button class="small-btn" id="fav-btn" type="button">
+					★ Favorites
+				</button>
+
+				<button class="small-btn" id="chart-btn" type="button">
+					Chart
+				</button>
+
+				<button class="small-btn" id="hist-btn" type="button">
+					History
+				</button>
+
+			</div>
+
+			<!-- FEATURE PANEL -->
+			<div id="showBox" class="show-box hidden">
+
+				<div class="feature-panel" id="favoritesPanel">
+					<h3>★ Favorites</h3>
+					<div id="favoritesContent"></div>
+				</div>
+
+				<div class="feature-panel" id="chartPanel">
+					<h3>Exchange Rate</h3>
+
+					<div class="chart-wrapper">
+						<canvas id="rateChart"></canvas>
+					</div>
+				</div>
+
+				<div class="feature-panel" id="historyPanel">
+					<h3>Conversion History</h3>
+
+					<div id="historyContent"></div>
+					
+				</div>
+			</div>
+		</main>
+
+
+		<!-- POPULAR RATES -->
+		<section class="popular">
+			<div class="popular-header">
+
+				<h3>
+					Popular Rates
+				</h3>
+
+				<button id="viewAllBtn" type="button">
+					View all →
+				</button>
+
+			</div>
+
+			<div class="rates" id="ratesContainer"></div>
+
+		</section>
+	</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
